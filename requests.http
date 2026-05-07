@@ -1,0 +1,70 @@
+### Health check
+GET http://localhost:3000/up
+
+### ─── MERCHANTS ───────────────────────────────────────
+
+### List all merchants
+GET http://localhost:3000/merchants
+
+### Show merchant by reference
+GET http://localhost:3000/merchants/amazon
+
+### Create merchant
+POST http://localhost:3000/merchants
+Content-Type: application/json
+
+{
+  "reference": "mercadolibre",
+  "email": "mercadolibre@example.com",
+  "live_on": "2024-01-01"
+}
+
+### ─── ORDERS ───────────────────────────────────────────
+
+### List orders for merchant
+GET http://localhost:3000/merchants/amazon/orders
+
+### Create order for merchant
+POST http://localhost:3000/merchants/amazon/orders
+Content-Type: application/json
+
+{
+  "amount": 150.00,
+  "status": "pending"
+}
+
+### Update order status
+PATCH http://localhost:3000/orders/4/status
+Content-Type: application/json
+
+{
+  "status": "processed"
+}
+
+### ─── COMMISSIONS ──────────────────────────────────────
+
+### Calculate total commission for merchant (GET - no save)
+GET http://localhost:3000/merchant/amazon/commission
+
+### Store commissions for processed orders (POST - saves to DB)
+POST http://localhost:3000/merchant/amazon/commission
+
+### ─── PAYOUTS ───────────────────────────────────────────
+
+### Show pending payouts (last week by default)
+GET http://localhost:3000/merchants/amazon/payouts
+
+### Show pending payouts with custom date range
+GET http://localhost:3000/merchants/amazon/payouts?from=2026-04-01T00:00:00Z&to=2026-04-30T23:59:59Z
+
+### Mark commissions as paid (last week by default)
+PATCH http://localhost:3000/merchants/amazon/payouts/mark_paid
+
+### Mark commissions as paid with custom date range
+PATCH http://localhost:3000/merchants/amazon/payouts/mark_paid?from=2026-04-01T00:00:00Z&to=2026-04-30T23:59:59Z
+
+### Weekly summary (last month by default)
+GET http://localhost:3000/merchant/amazon/payouts/weekly_summary
+
+### Weekly summary with custom date range
+GET http://localhost:3000/merchant/amazon/payouts/weekly_summary?from=2026-04-01T00:00:00Z&to=2026-04-30T23:59:59Z
